@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift for You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* REPLACE 'carnation.png' WITH YOUR ACTUAL FILENAME */
+            --flower-file: url('Carnation.jpg');
+            
+            /* Fallback image of a Pink Carnation */
+            --fallback-url: url('Carnation.jpg');
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-color: #351010; /* Deep crimson-chocolate base */
+        }
+
+        /* Blurred background */
+        .page-bg {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background-image: var(--flower-file), var(--fallback-url);
+            background-size: cover;
+            background-position: center;
+            filter: blur(18px) brightness(0.55) saturate(1.3);
+            z-index: -2;
+            animation: bgMove 25s ease-in-out infinite alternate;
+        }
+
+        /* Warm pinkish glow overlay */
+        .warm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.15) 0%, rgba(136, 19, 55, 0.3) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes bgMove {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .main-card {
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .poem-text { font-family: 'Playfair Display', serif; }
+        .cursive { font-family: 'Dancing Script', cursive; }
+
+        /* Central circle with ruffled border feel */
+        .flower-circle {
+            width: 14rem;
+            height: 14rem;
+            background-image: var(--flower-file), var(--fallback-url);
+            background-size: cover;
+            background-position: center;
+            border-radius: 9999px;
+            border: 6px double rgba(255, 192, 203, 0.4);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(10deg); }
+        }
+
+        .heart-icon {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .reveal {
+            animation: revealUp 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="page-bg"></div>
+    <div class="warm-overlay"></div>
+
+    <div class="main-card max-w-md w-full text-center bg-white/10 backdrop-blur-3xl p-10 rounded-[3.5rem] border border-white/20 reveal">
+        
+        <div class="mb-8 flex justify-center">
+            <div class="flower-circle"></div>
+        </div>
+
+        <div class="space-y-6">
+            <h1 class="cursive text-5xl text-rose-100 drop-shadow-lg">To My Dearest Wife</h1>
+            
+            <div class="poem-text text-2xl text-white leading-relaxed italic drop-shadow-md px-2">
+                <p class="opacity-95">"With ruffled petals and a scent so sweet,</p>
+                <p class="opacity-95">You make my every single day complete."</p>
+            </div>
+
+            <div class="pt-4">
+                <span class="heart-icon text-rose-400 text-5xl drop-shadow-[0_0_20px_rgba(244,63,94,0.6)]">♥</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
